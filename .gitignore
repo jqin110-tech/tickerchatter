@@ -25,3 +25,7 @@ node_modules/
 # locally the pipeline writes it here.
 data/
 site/data/
+
+# Machine learning: big packages and trained models
+venv-ml/
+models/
