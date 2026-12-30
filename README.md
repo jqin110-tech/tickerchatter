@@ -74,6 +74,46 @@ Nov 10 spike, which I'd put down to holiday coverage, was a $30 special dividend
 per day, the hand checks (`eval/spike_checks.csv`) and how often the automatic
 check agrees. So far the hand checks cover Nov 9 and 10 only.
 
+## Do spikes mean anything? A control test
+
+The check above only looks at spike days, so "most spikes have a story" could
+just mean "most days have a story". `pipeline/control.py` runs the same story
+check on every weekday from Dec 1 to 28, 2026, for 37 stocks, and compares the
+67 spike days with the 673 other days.
+
+![Share of spike days and normal days with a shared story](docs/control_test.svg)
+
+**Spike days had a shared story 51% of the time, normal days 10%.** Part of that
+is only volume: busy days find stories more easily, and spike days are busy. If
+spike days had more headlines and nothing else, 26% would have a story. The
+remaining gap is 25 points (95% range 12 to 37, from resampling whole stocks).
+
+It comes mainly from days with 30 or more headlines (79% against 37%). At 15 to
+29 headlines the difference (25% against 17%) could be chance, and 5 spikes at
+5 to 14 headlines are too few to say anything.
+
+**Weak spots:**
+
+- A "story" is unusual words shared by 5 or more publishers. It's a stand-in for
+  real news, not proof of it, and about half of the spikes had none.
+- The groups are wide. In the 30+ group, the median spike day had 48 headlines
+  and the median normal day 37, so some of the volume effect is left. On the
+  other hand, real stories create headlines, so grouping by count can also
+  remove part of a true effect.
+- A word must be 4 times as common as before. That is harder to pass for stocks
+  with few earlier headlines, even on a day with the same headline count.
+- Spike labels aren't fixed. `check.py` rechecks each day for a week, and by the
+  last recheck only about 5 earlier weekdays are stored instead of 10. Using the
+  site's own last run of each day instead gives 58% against an expected 28%.
+- It covers four weeks around Christmas. Nvidia, Micron and Oracle are left out
+  because they hit the 100-result cap, so many of their days couldn't be scored.
+  With them included, the gap is 29 points.
+- The groups were chosen before seeing results. The 26% estimate and the range
+  were added after.
+
+`eval/control_days.csv` holds every stock-day, so the numbers can be rebuilt with
+`python -m pipeline.control`.
+
 ## Hardest bug: tiny counts, huge z-scores
 
 A z-score divides by the standard deviation of the baseline days. For a
@@ -105,9 +145,10 @@ mkdir -p data && git fetch origin data       # optional: start from the live sit
 git show origin/data:headlines.json > data/headlines.json
 python -m pipeline.run                       # searches what's missing (15 days on a first run)
 python -m http.server 8000 --directory site  # then open http://localhost:8000
-python -m pytest                             # 69 tests, no network needed
+python -m pytest                             # 78 tests, no network needed
 python -m pipeline.check --today            # evidence behind each spike of the last week
 python -m pipeline.report                    # share flagged, hand checks, agreement
+python -m pipeline.control                   # spike days against normal days
 ```
 
 On a Mac, double-clicking `Run TickerChatter.command` runs the pipeline and opens the site.

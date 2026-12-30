@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Share of spike days and normal days with a shared story, overall and by headline count">
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="32" y="36" font-size="18" font-weight="600" fill="#191919">Share of days with a shared news story</text>
+<rect x="32" y="55" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="50" y="66" font-size="13" fill="#666666">Spike days</text>
+<rect x="134" y="55" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="152" y="66" font-size="13" fill="#666666">Normal days</text>
+<path d="M89.0 318v-97.5q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v97.5z" fill="#257de0"/>
+<text x="111.0" y="209.5" font-size="13" font-weight="600" text-anchor="end" fill="#191919">51%</text>
+<path d="M115.0 318v-16.8q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v16.8z" fill="#f47230"/>
+<text x="117.0" y="290.2" font-size="13" font-weight="600" text-anchor="start" fill="#191919">10%</text>
+<text x="114.0" y="339" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">Overall</text>
+<text x="114.0" y="357" font-size="12" text-anchor="middle" fill="#666666">67 spike, 673 normal</text>
+<text x="275.0" y="311.0" font-size="13" font-weight="600" text-anchor="end" fill="#191919">0%</text>
+<path d="M279.0 318v-0.0q0 -2.4 2.4 -2.4h19.1q2.4 0 2.4 2.4v0.0z" fill="#f47230"/>
+<text x="281.0" y="308.6" font-size="13" font-weight="600" text-anchor="start" fill="#191919">1%</text>
+<text x="278.0" y="339" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">5-14 headlines</text>
+<text x="278.0" y="357" font-size="12" text-anchor="middle" fill="#666666">5 spike, 328 normal</text>
+<path d="M417.0 318v-46.0q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v46.0z" fill="#257de0"/>
+<text x="439.0" y="261.0" font-size="13" font-weight="600" text-anchor="end" fill="#191919">25%</text>
+<path d="M443.0 318v-29.7q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v29.7z" fill="#f47230"/>
+<text x="445.0" y="277.3" font-size="13" font-weight="600" text-anchor="start" fill="#191919">17%</text>
+<text x="442.0" y="339" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">15-29 headlines</text>
+<text x="442.0" y="357" font-size="12" text-anchor="middle" fill="#666666">28 spike, 172 normal</text>
+<path d="M581.0 318v-154.8q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v154.8z" fill="#257de0"/>
+<text x="603.0" y="152.2" font-size="13" font-weight="600" text-anchor="end" fill="#191919">79%</text>
+<path d="M607.0 318v-69.3q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v69.3z" fill="#f47230"/>
+<text x="609.0" y="237.7" font-size="13" font-weight="600" text-anchor="start" fill="#191919">37%</text>
+<text x="606.0" y="339" font-size="13" font-weight="600" text-anchor="middle" fill="#191919">30+ headlines</text>
+<text x="606.0" y="357" font-size="12" text-anchor="middle" fill="#666666">34 spike, 101 normal</text>
+<line x1="32" x2="688" y1="318" y2="318" stroke="#d0d0d0"/>
+<text x="32" y="386" font-size="12" fill="#666666">Days with 0-4 headlines are only in Overall: none were spikes, and a story needs 5 publishers.</text>
+</svg>
