@@ -70,6 +70,12 @@ dividend"). For Nov 3 to 10 it found evidence for 36 of 44 spikes and agreed
 with all 9 hand checks it could compare. It also caught my mistake: Costco's
 Nov 10 spike, which I'd put down to holiday coverage, was a $30 special dividend.
 
+**Keeping history.** Headlines are deleted after 45 days, so `pipeline/spike_log.py`
+saves each spike in its own file on the `spike-history` branch: when it was first
+seen, that day's headlines, and the daily closes of the stock and the S&P 500 up to
+5 trading days later. That branch is never overwritten. It is data for a later
+test of whether spikes say anything about prices; nothing is predicted today.
+
 **Measuring it.** `python -m pipeline.report` shows the share of stocks flagged
 per day, the hand checks (`eval/spike_checks.csv`) and how often the automatic
 check agrees. So far the hand checks cover Nov 9 and 10 only.
@@ -145,8 +151,9 @@ mkdir -p data && git fetch origin data       # optional: start from the live sit
 git show origin/data:headlines.json > data/headlines.json
 python -m pipeline.run                       # searches what's missing (15 days on a first run)
 python -m http.server 8000 --directory site  # then open http://localhost:8000
-python -m pytest                             # 78 tests, no network needed
+python -m pytest                             # 84 tests, no network needed
 python -m pipeline.check --today            # evidence behind each spike of the last week
+python -m pipeline.spike_log                 # save spikes, headlines and later prices
 python -m pipeline.report                    # share flagged, hand checks, agreement
 python -m pipeline.control                   # spike days against normal days
 ```

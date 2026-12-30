@@ -77,6 +77,28 @@ jobs:
         continue-on-error: true
         run: python -m pipeline.check --days 7 --today
 
+      # Keeps every spike with its headlines and later prices, for good.
+      # Unlike "data", the "spike-history" branch is never force-pushed: each
+      # run adds a normal commit. If loading it fails, the push below is
+      # refused, so a bad run can't erase the history.
+      - name: Update spike history
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REPO="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth=1 --branch spike-history "$REPO" data/spikes \
+            || git init --quiet --initial-branch=spike-history data/spikes
+          python -m pipeline.spike_log
+          cd data/spikes
+          git config user.name "tickerchatter-bot"
+          git config user.email "tickerchatter-bot@users.noreply.github.com"
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Spikes $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push --quiet "$REPO" spike-history
+          fi
+
       - name: Save data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
